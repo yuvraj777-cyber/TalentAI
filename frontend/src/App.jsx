@@ -34,16 +34,66 @@ function App() {
     }
   };
 
+  const getDecision = () => {
+    if (!data) return "";
+
+    const score = data.result.score;
+
+    if (score >= 70)
+      return "✅ Proceed to Interview";
+
+    if (score >= 40)
+      return "🟡 Manual Review Required";
+
+    return "🔴 Skill Gap Detected";
+  };
+
   return (
     <div
       style={{
-        maxWidth: "900px",
+        maxWidth: "1000px",
         margin: "auto",
         padding: "30px",
         fontFamily: "Arial",
       }}
     >
-      <h1>🚀 TalentAI Dashboard</h1>
+      <h1>🚀 TalentAI Recruitment Dashboard</h1>
+
+      <hr />
+
+      <h2>📊 Recruiter Analytics</h2>
+
+      <div
+        style={{
+          display: "flex",
+          gap: "20px",
+          flexWrap: "wrap",
+        }}
+      >
+        <div>
+          <h3>127</h3>
+          <p>Total Candidates</p>
+        </div>
+
+        <div>
+          <h3>42</h3>
+          <p>Qualified</p>
+        </div>
+
+        <div>
+          <h3>35</h3>
+          <p>Pending Review</p>
+        </div>
+
+        <div>
+          <h3>50</h3>
+          <p>Rejected</p>
+        </div>
+      </div>
+
+      <hr />
+
+      <h2>📄 Upload Resume</h2>
 
       <input
         type="file"
@@ -75,6 +125,10 @@ function App() {
 
           <h2>
             🎯 Match Score: {data.result.score}%
+          </h2>
+
+          <h2>
+            🤖 AI Decision: {getDecision()}
           </h2>
 
           <h3>✅ Matched Skills</h3>
@@ -109,6 +163,16 @@ function App() {
           </ul>
         </>
       )}
+
+      <hr />
+
+      <h2>🏆 Top Ranked Candidates</h2>
+
+      <ol>
+        <li>Alex - 92%</li>
+        <li>Priya - 87%</li>
+        <li>Rahul - 81%</li>
+      </ol>
     </div>
   );
 }
