@@ -220,7 +220,7 @@ TalentAI helps recruiters:
 
 👨‍💻 Developed By
 
-Yuvraj Singh
+Yuvraj Narode
 
 AI-Powered Recruitment Ecosystem Project
 
